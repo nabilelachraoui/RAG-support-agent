@@ -3,3 +3,4 @@ langchain
 langchain-ollama
 langchain-chroma
 chromadb
+streamlit

@@ -15,6 +15,7 @@ The idea is simple. I have a small set of support tickets and a few knowledge ba
 - LangGraph and LangChain for the agent
 - Ollama, running locally, for chat (llama3.1) and embeddings (nomic-embed-text)
 - Chroma as the vector store, saved locally in `chroma_db`
+- Streamlit for the web chat page
 
 Everything runs on my own machine. No API keys, no cloud.
 
@@ -48,8 +49,19 @@ python agent.py "How do I fix the VPN connection?"
 
 You can leave the question out and it will ask the VPN question by default.
 
+## Web chat
+
+There is also a chat page for the agent:
+
+```bash
+streamlit run app.py
+```
+
+It opens in your browser at http://localhost:8501. Ask questions there instead of the terminal, and the agent remembers the conversation, so you can ask follow-up questions.
+
 ## What I learned
 
 - How retrieval works in practice: split the data into documents, embed them, store them, and search by meaning instead of keywords.
 - Why the agent needs a clear instruction to cite its source and to say when it found nothing. Without that it will happily answer from nothing.
 - That the embedding model matters as much as the chat model. The chat model only sees what the search brings back, so a bad search means a bad answer.
+- How a chat page keeps the conversation in memory, so follow-up questions work. The page remembers the messages and sends the whole conversation to the agent each time.
